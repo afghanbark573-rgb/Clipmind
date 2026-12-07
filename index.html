@@ -613,6 +613,18 @@ body.analysis-busy #analysisDisclosures>details>summary{pointer-events:auto!impo
  .shape-preview-row #cropPreviewCanvas{max-height:140px}
  .transcript-heading-row .transcript-tools button{padding:5px 6px!important;font-size:9px}
 }
+/* Mobile layout repair: keep clip controls readable at phone widths. */
+@media(max-width:420px){
+ .shape-preview-row{grid-template-columns:minmax(0,1fr)!important;align-items:start}
+ .shape-preview-row .shape-grid{grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:minmax(48px,auto)}
+ .shape-preview-row .shape-grid label{min-height:48px;font-size:12px;line-height:1.25;padding:8px;overflow-wrap:anywhere}
+ .shape-preview-row .shape-grid label span{overflow-wrap:anywhere}
+ .shape-preview-row .crop-preview{width:100%;min-height:180px;height:auto;padding:12px}
+ .shape-preview-row #cropPreviewCanvas{max-width:100%;max-height:140px}
+ #create{display:block!important;width:100%!important;min-width:0!important;min-height:48px!important;height:auto!important;padding:12px 14px!important;white-space:normal}
+ .ai-recognition-settings{position:relative;z-index:5}
+ .ai-recognition-settings .custom-select.open{position:relative;z-index:6}
+}
 @media(max-width:350px){
  .clip-range-control-row{grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important}
  .clip-range-control-row>.row{grid-column:1/3!important}
